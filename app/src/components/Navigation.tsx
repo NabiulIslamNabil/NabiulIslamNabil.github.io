@@ -99,7 +99,7 @@ export default function Navigation({ lenisRef }: NavigationProps) {
           >
             <span className="text-sm" aria-hidden="true">SN</span>
             <img
-              src="/assets/headshot.jpg"
+              src="/assets/headshot.webp"
               alt=""
               className="absolute inset-0 h-full w-full object-cover"
               onError={(event) => {

@@ -18,7 +18,7 @@ export default function Hero({ lenisRef }: HeroProps) {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.3 });
+      const tl = gsap.timeline();
 
       tl.to(labelRef.current, {
         opacity: 1,
@@ -168,8 +168,11 @@ export default function Hero({ lenisRef }: HeroProps) {
             }}
           >
             <img
-              src="/assets/headshot.jpg"
+              src="/assets/headshot.webp"
               alt="S.M. Nabiul Islam Nabil"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>
