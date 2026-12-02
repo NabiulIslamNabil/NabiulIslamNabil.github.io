@@ -30,16 +30,6 @@ const research = [
     tech: ['Python', 'AST', 'CodeBERT', 'XGBoost', 'SHAP'],
   },
   {
-    title: 'Carbon-Aware Edge Intelligence',
-    category: 'Manuscript in Preparation — Ongoing',
-    description:
-      'A multi-objective scheduling framework for sustainable water-quality monitoring.',
-    details:
-      'This work develops a simulation-based scheduling framework that coordinates monitoring tasks under energy, carbon, battery, and reliability constraints for edge-enabled environmental sensing.',
-    highlights: ['Energy and carbon-aware scheduling', 'Battery-constrained edge intelligence', 'Monitoring reliability optimization'],
-    tech: ['Edge Computing', 'Sustainability', 'Optimization', 'IoT'],
-  },
-  {
     title: 'Smartphone-Based Relative Illuminance Estimation',
     category: 'Digital Image Processing — Ongoing',
     description:
@@ -48,6 +38,16 @@ const research = [
       'Using an existing lux-meter-verified dataset, this research compares traditional brightness ratios, gamma correction, and lightweight machine learning methods to predict lux ratios at five surface positions. The central goal is to measure robustness on unseen materials and lighting sessions.',
     highlights: ['OpenCV image-processing pipeline', 'Brightness ratios and gamma correction', 'ExtraTrees prediction model', 'Material- and session-aware validation'],
     tech: ['Python', 'OpenCV', 'ExtraTrees', 'Digital Image Processing'],
+  },
+  {
+    title: 'Carbon-Aware Edge Intelligence',
+    category: 'Green Computing Term Paper — Completed',
+    description:
+      'A multi-objective scheduling framework for sustainable water-quality monitoring.',
+    details:
+      'This work develops a simulation-based scheduling framework that coordinates monitoring tasks under energy, carbon, battery, and reliability constraints for edge-enabled environmental sensing.',
+    highlights: ['Energy and carbon-aware scheduling', 'Battery-constrained edge intelligence', 'Monitoring reliability optimization'],
+    tech: ['Edge Computing', 'Sustainability', 'Optimization', 'IoT'],
   },
   {
     title: 'Paddy Rice Yield Prediction & Smart Irrigation',
