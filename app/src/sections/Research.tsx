@@ -11,7 +11,7 @@ import TerminalReveal from '../components/TerminalReveal';
 const research = [
   {
     title: 'Where Trust Breaks',
-    category: 'ICEEICT 2027 — Submitted, Under Review',
+    category: 'Team Lead | ICEEICT 2027 — Submitted, Under Review',
     description:
       'A comparative framework for software supply-chain compromises across the software lifecycle.',
     details:
@@ -21,7 +21,7 @@ const research = [
   },
   {
     title: 'PackagePolice',
-    category: 'Final-Year Design Project — Ongoing',
+    category: 'Team Lead | Final-Year Design Project — Ongoing',
     description:
       'A leakage-controlled, zero-execution framework for pre-installation risk assessment of npm and PyPI packages.',
     details:
@@ -31,7 +31,7 @@ const research = [
   },
   {
     title: 'Smartphone-Based Relative Illuminance Estimation',
-    category: 'Digital Image Processing — Ongoing',
+    category: 'Team Lead | Digital Image Processing — Ongoing',
     description:
       'Evaluating relative illuminance estimation across unfamiliar surface materials from a single smartphone image.',
     details:
@@ -41,7 +41,7 @@ const research = [
   },
   {
     title: 'Carbon-Aware Edge Intelligence',
-    category: 'Green Computing Term Paper — Completed',
+    category: 'Team Lead | Green Computing Term Paper — Completed',
     description:
       'A multi-objective scheduling framework for sustainable water-quality monitoring.',
     details:

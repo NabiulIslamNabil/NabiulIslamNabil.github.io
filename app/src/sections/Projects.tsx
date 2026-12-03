@@ -11,7 +11,8 @@ import TerminalReveal from '../components/TerminalReveal';
 const projects = [
   {
     name: 'ResQ',
-    category: '🏆 Champion – UIU CSE Project Show Spring 2025',
+    group: 'featured',
+    category: 'Team Lead | 🏆 Champion – UIU CSE Project Show Spring 2025',
     description: 'Cross-platform emergency response app with real-time SOS, location tracking, and first-aid guidance.',
     tech: ['Flutter', 'Django', 'Python', 'Location Tracking'],
     image: '/assets/resq.webp',
@@ -21,6 +22,7 @@ const projects = [
   },
   {
     name: 'ARAM',
+    group: 'featured',
     category: '🥉 3rd Runners-Up – UIU CSE Project Show Summer 2025',
     description: 'Autonomous IoT river monitor measuring pH, turbidity, and temperature with live data visualization.',
     tech: ['Embedded C', 'IoT Sensors', 'Dashboard', 'Hardware'],
@@ -31,7 +33,8 @@ const projects = [
   },
   {
     name: 'FinVision 3.0',
-    category: '📱 AI-Powered Smart Financial Assistant',
+    group: 'featured',
+    category: 'Team Lead | 📱 AI-Powered Smart Financial Assistant',
     description: 'Scan receipts, log expenses by chat, predict money runout, and split bills with roommates.',
     tech: ['React Native', 'Expo', 'Tesseract.js', 'OCR'],
     image: '/assets/finvision.webp',
@@ -41,7 +44,8 @@ const projects = [
   },
   {
     name: 'FarmFriend',
-    category: '💻 Full-Stack Smart Agriculture System',
+    group: 'additional',
+    category: 'Project Manager | 💻 Full-Stack Smart Agriculture System',
     description: 'Smart farming platform for crop management, expense tracking, fertilizer scheduling & irrigation.',
     tech: ['ReactJS', 'Django', 'MySQL', 'Python'],
     image: '/assets/farmfriend.webp',
@@ -52,7 +56,8 @@ const projects = [
   },
   {
     name: 'EasyNeeds',
-    category: '🛒 4th Runners-Up – UIU CSE Project Show Fall 2023',
+    group: 'additional',
+    category: 'Project Manager | 🛒 4th Runners-Up – UIU CSE Project Show Fall 2023',
     description: 'Integrated service platform connecting users with housing, food, healthcare, and education.',
     tech: ['Java', 'OOP Design', 'Service Platform', 'Backend'],
     image: '/assets/easyneeds.webp',
@@ -63,6 +68,7 @@ const projects = [
 
   {
     name: 'Snake Game',
+    group: 'other',
     category: '🎮 Java Game',
     description: 'Classic snake game with smooth gameplay, scoring system, and collision detection.',
     tech: ['Java', 'Game Logic', 'Desktop App', 'UI'],
@@ -73,6 +79,7 @@ const projects = [
   },
   {
     name: 'Weather App',
+    group: 'other',
     category: '🌦 API-Based Weather Utility',
     description: 'Real-time weather information with location-based forecasts and clean interactive output.',
     tech: ['JavaScript', 'Public APIs', 'Frontend', 'DOM'],
@@ -83,6 +90,7 @@ const projects = [
   },
   {
     name: 'Bash Script Practice',
+    group: 'other',
     category: '⌨ Operating Systems Practice',
     description: 'Classwork, lab, and exam-prep Bash scripts for process, file, and shell fundamentals.',
     tech: ['Bash', 'Linux', 'Ubuntu', 'OS'],
@@ -93,6 +101,7 @@ const projects = [
   },
   {
     name: 'River Analysis Boat',
+    group: 'other',
     category: '🚢 Electronics Course Project',
     description: 'A course hardware project focused on river condition analysis and practical sensing.',
     tech: ['Hardware', 'Sensors', 'Electronics', 'Prototype'],
@@ -105,6 +114,10 @@ const projects = [
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = React.useState<(typeof projects)[number] | null>(null);
+
+  const featuredProjects = projects.filter((project) => project.group === 'featured');
+  const additionalProjects = projects.filter((project) => project.group === 'additional');
+  const otherProjects = projects.filter((project) => project.group === 'other');
 
   const openProject = (project: (typeof projects)[number]) => {
     setSelectedProject(project);
@@ -160,125 +173,203 @@ export default function Projects() {
             boxShadow: 'inset 0 1px 0 rgba(247, 181, 56, 0.16), 0 18px 50px rgba(0, 0, 0, 0.24)',
           }}
         >
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-          {projects.map((project, index) => (
-          <div
-            key={index}
-            className="project-card group relative overflow-hidden h-full transition-all duration-300 hover:-translate-y-1"
-            role="button"
-            tabIndex={0}
-            aria-label={`View details for ${project.name}`}
-            onClick={() => openProject(project)}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                openProject(project);
-              }
-            }}
-            style={{
-              borderRadius: '8px',
-            }}
-          >
-            <div
-              className="h-48 overflow-hidden border-b bg-black/10 p-2 md:h-56"
-              style={{ borderColor: 'rgba(223, 174, 76, 0.22)' }}
-            >
-              <img
-                src={project.image}
-                alt={project.name}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-contain transition-all duration-500 ease-out group-hover:saturate-125 group-hover:contrast-110"
-              />
+        <div className="space-y-12">
+          <div>
+            <div className="mb-5 flex items-center justify-between">
+              <h3 className="font-display text-2xl font-normal text-[#F2E9E4]">Featured projects</h3>
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8A817C]">Selected work</span>
             </div>
-
-            <div className="p-5">
-              <div className="font-mono text-[11px] mb-4" style={{ color: '#746F69' }}>
-                ./projects/{String(index + 1).padStart(2, '0')}-{project.name.toLowerCase().replaceAll(' ', '-')}.md
-              </div>
-              <span
-                className="font-mono text-[11px] uppercase tracking-wider"
-                style={{ color: '#DFAE4C' }}
-              >
-                {project.category}
-              </span>
-              <h3
-                className="font-display mt-2"
-                style={{
-                  fontSize: '22px',
-                  fontWeight: 400,
-                  lineHeight: 1.2,
-                  color: '#F2E9E4',
-                }}
-              >
-                {project.name}
-              </h3>
-              {project.description && (
-                <p
-                  className="font-body text-sm mt-3"
-                  style={{ color: '#A99F95', lineHeight: 1.55 }}
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {featuredProjects.map((project) => (
+                <article
+                  key={project.name}
+                  className="project-card group relative h-full cursor-pointer overflow-hidden transition-all duration-300 hover:-translate-y-1"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`View details for ${project.name}`}
+                  onClick={() => openProject(project)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      openProject(project);
+                    }
+                  }}
+                  style={{ borderRadius: '8px' }}
                 >
-                  {project.description}
-                </p>
-              )}
-              <div className="flex flex-wrap gap-1.5 mt-3">
-                {project.tech.map((t, i) => (
-                  <span
-                    key={i}
-                    className="font-mono text-[9px]"
-                    style={{
-                      color: '#CFC7C1',
-                      border: '1px solid rgba(242, 233, 228, 0.1)',
-                      borderRadius: '100px',
-                      padding: '4px 10px',
-                      backgroundColor: 'rgba(242, 233, 228, 0.045)',
-                    }}
+                  <div
+                    className="h-48 overflow-hidden border-b bg-black/10 p-2 md:h-56"
+                    style={{ borderColor: 'rgba(223, 174, 76, 0.22)' }}
                   >
-                    {t}
-                  </span>
-                ))}
-              </div>
-              {(project.github || project.video) && (
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {project.video && (
-                    <a
-                      href={project.video}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(event) => event.stopPropagation()}
-                      className="inline-block font-mono font-bold text-xs uppercase tracking-[0.08em] px-4 py-2.5 rounded-full border transition-all duration-200 hover:scale-105 hover:shadow-lg"
-                      style={{
-                        color: '#0A0908',
-                        backgroundColor: '#DFAE4C',
-                        borderColor: '#F7D477',
-                        boxShadow: '0 6px 18px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 244, 190, 0.5)',
-                      }}
-                    >
-                      Watch on YouTube
-                    </a>
-                  )}
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(event) => event.stopPropagation()}
-                      className="inline-block font-mono font-bold text-xs uppercase tracking-[0.08em] px-4 py-2.5 rounded-full border transition-all duration-200 hover:scale-105 hover:shadow-lg"
-                      style={{
-                        color: '#0A0908',
-                        backgroundColor: '#DFAE4C',
-                        borderColor: '#F7D477',
-                        boxShadow: '0 6px 18px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 244, 190, 0.5)',
-                      }}
-                    >
-                      View on GitHub
-                    </a>
-                  )}
-                </div>
-              )}
+                    <img
+                      src={project.image}
+                      alt={project.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-contain transition-all duration-500 ease-out group-hover:saturate-125 group-hover:contrast-110"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#DFAE4C]">
+                      {project.category}
+                    </span>
+                    <h4 className="font-display mt-2 text-[22px] font-normal leading-tight text-[#F2E9E4]">
+                      {project.name}
+                    </h4>
+                    <p className="font-body mt-3 text-sm leading-relaxed text-[#A99F95]">
+                      {project.description}
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {project.tech.map((technology) => (
+                        <span
+                          key={technology}
+                          className="rounded-full border border-[#F2E9E4]/10 bg-[#F2E9E4]/[0.045] px-2.5 py-1 font-mono text-[9px] text-[#CFC7C1]"
+                        >
+                          {technology}
+                        </span>
+                      ))}
+                    </div>
+                    {(project.github || project.video) && (
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {project.video && (
+                          <a
+                            href={project.video}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(event) => event.stopPropagation()}
+                            className="inline-block rounded-full border border-[#F7D477] bg-[#DFAE4C] px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.08em] text-[#0A0908] transition-all duration-200 hover:scale-105 hover:shadow-lg"
+                          >
+                            Watch on YouTube
+                          </a>
+                        )}
+                        {project.github && (
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(event) => event.stopPropagation()}
+                            className="inline-block rounded-full border border-[#F7D477] bg-[#DFAE4C] px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.08em] text-[#0A0908] transition-all duration-200 hover:scale-105 hover:shadow-lg"
+                          >
+                            View on GitHub
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
-          ))}
+
+          <div>
+            <h3 className="mb-4 font-display text-2xl font-normal text-[#F2E9E4]">Additional projects</h3>
+            <div className="grid gap-3 md:grid-cols-2">
+              {additionalProjects.map((project) => (
+                <article
+                  key={project.name}
+                  className="project-card cursor-pointer rounded-lg border border-[#F2E9E4]/10 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#DFAE4C]/50"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`View details for ${project.name}`}
+                  onClick={() => openProject(project)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      openProject(project);
+                    }
+                  }}
+                >
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#DFAE4C]">
+                    {project.category}
+                  </span>
+                  <h4 className="font-display mt-2 text-xl font-normal text-[#F2E9E4]">{project.name}</h4>
+                  <p className="font-body mt-2 text-sm leading-relaxed text-[#A99F95]">{project.description}</p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {project.tech.map((technology) => (
+                      <span
+                        key={technology}
+                        className="rounded-full border border-[#F2E9E4]/10 px-2.5 py-1 font-mono text-[9px] text-[#CFC7C1]"
+                      >
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-4 flex flex-wrap gap-4 font-mono text-[10px] uppercase tracking-wider text-[#DFAE4C]">
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(event) => event.stopPropagation()}
+                        className="hover:text-[#F7D477]"
+                      >
+                        GitHub ↗
+                      </a>
+                    )}
+                    {project.video && (
+                      <a
+                        href={project.video}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(event) => event.stopPropagation()}
+                        className="hover:text-[#F7D477]"
+                      >
+                        Demo ↗
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="mb-4 font-display text-2xl font-normal text-[#F2E9E4]">Other work</h3>
+            <div className="divide-y divide-[#F2E9E4]/10 border-y border-[#F2E9E4]/10">
+              {otherProjects.map((project) => (
+                <article
+                  key={project.name}
+                  className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <button
+                    type="button"
+                    onClick={() => openProject(project)}
+                    className="group cursor-pointer text-left"
+                    aria-label={`View details for ${project.name}`}
+                  >
+                    <span className="font-display text-lg text-[#F2E9E4] transition-colors group-hover:text-[#DFAE4C]">
+                      {project.name}
+                    </span>
+                    <span className="ml-3 font-mono text-[10px] uppercase tracking-wider text-[#8A817C]">
+                      {project.category}
+                    </span>
+                    <span className="mt-1 block font-body text-sm text-[#A99F95]">{project.description}</span>
+                  </button>
+                  <div className="flex shrink-0 flex-wrap gap-4 font-mono text-[10px] uppercase tracking-wider text-[#DFAE4C]">
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#F7D477]"
+                      >
+                        GitHub ↗
+                      </a>
+                    )}
+                    {project.video && (
+                      <a
+                        href={project.video}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#F7D477]"
+                      >
+                        Demo ↗
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
         </div>
       </TerminalReveal>
