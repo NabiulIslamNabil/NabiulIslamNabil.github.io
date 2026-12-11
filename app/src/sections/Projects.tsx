@@ -61,6 +61,7 @@ const projects = [
     description: 'Integrated service platform connecting users with housing, food, healthcare, and education.',
     tech: ['Java', 'OOP Design', 'Service Platform', 'Backend'],
     image: '/assets/easyneeds.webp',
+    video: 'https://www.youtube.com/watch?v=4NeJ3EvIOZU',
     github: 'https://github.com/RefatHex/EasyNeedsAOOP',
     details: 'EasyNeeds is a service platform for finding homes and managing meal solutions in the capital city. It connects homeowners, tenants, and food consumers through one system.',
     highlights: ['Home listings, conditions, and rent negotiation', 'Food ordering and recurring meal plans', 'Secure database-backed accounts', 'Payments for food and rent advances'],
