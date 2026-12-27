@@ -9,16 +9,7 @@ import {
 import TerminalReveal from '../components/TerminalReveal';
 
 const research = [
-  {
-    title: 'Where Trust Breaks',
-    category: 'Team Lead | ICEEICT 2027 — Submitted, Under Review',
-    description:
-      'A comparative framework for software supply-chain compromises across the software lifecycle.',
-    details:
-      'This research categorizes real-world software supply-chain compromises by the lifecycle stages and trust properties they compromise, helping compare attacks through a consistent security framework.',
-    highlights: ['Lifecycle-based compromise taxonomy', 'Trust-property analysis', 'Comparative framework for real-world attacks'],
-    tech: ['Software Security', 'Threat Modeling', 'Comparative Analysis'],
-  },
+
   {
     title: 'PackagePolice',
     category: 'Team Lead | Final-Year Design Project — Ongoing',
@@ -29,6 +20,7 @@ const research = [
     highlights: ['AST-based static analysis', 'CodeBERT embeddings and XGBoost', 'SHAP-based explanations', 'Group-aware validation and leakage audits'],
     tech: ['Python', 'AST', 'CodeBERT', 'XGBoost', 'SHAP'],
   },
+
   {
     title: 'Smartphone-Based Relative Illuminance Estimation',
     category: 'Team Lead | Digital Image Processing — Ongoing',
@@ -39,6 +31,19 @@ const research = [
     highlights: ['OpenCV image-processing pipeline', 'Brightness ratios and gamma correction', 'ExtraTrees prediction model', 'Material- and session-aware validation'],
     tech: ['Python', 'OpenCV', 'ExtraTrees', 'Digital Image Processing'],
   },
+
+  {
+    title: 'Where Trust Breaks',
+    category: 'Team Lead | Computer Security Term Paper — Completed',
+    description:
+      'A comparative framework for software supply-chain compromises across the software lifecycle.',
+    details:
+      'This research categorizes real-world software supply-chain compromises by the lifecycle stages and trust properties they compromise, helping compare attacks through a consistent security framework.',
+    highlights: ['Lifecycle-based compromise taxonomy', 'Trust-property analysis', 'Comparative framework for real-world attacks'],
+    tech: ['Software Security', 'Threat Modeling', 'Comparative Analysis'],
+  },
+  
+  
   {
     title: 'Carbon-Aware Edge Intelligence',
     category: 'Team Lead | Green Computing Term Paper — Completed',
